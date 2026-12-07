@@ -68,3 +68,22 @@ if (discordBtn) {
     });
   });
 }
+
+// 5. Generate White Heart Tab Icon (Favicon)
+const canvas = document.createElement('canvas');
+canvas.width = 64;
+canvas.height = 64;
+const ctx = canvas.getContext('2d');
+ctx.fillStyle = '#ffffff';
+ctx.font = '52px sans-serif';
+ctx.textAlign = 'center';
+ctx.textBaseline = 'middle';
+ctx.fillText('♥', 32, 36);
+
+let link = document.querySelector("link[rel~='icon']");
+if (!link) {
+  link = document.createElement('link');
+  link.rel = 'icon';
+  document.head.appendChild(link);
+}
+link.href = canvas.toDataURL('image/png');
